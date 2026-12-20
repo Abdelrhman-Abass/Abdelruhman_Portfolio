@@ -15,7 +15,7 @@ const BackgroundCanvas = dynamic(() => import("./background-canvas"), {
 
 export default function SceneBackground() {
   const section = useSceneSection();
-  const canRender = useCanRender3D();
+  const canRender = useCanRender3D({ allowMobile: true });
   const { theme } = useTheme();
 
   const accent =

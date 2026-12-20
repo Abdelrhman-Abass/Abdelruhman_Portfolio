@@ -15,6 +15,7 @@ export default function BackgroundCanvas({
   theme,
 }: BackgroundCanvasProps) {
   const [paused, setPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const update = () => setPaused(document.hidden);
@@ -23,11 +24,19 @@ export default function BackgroundCanvas({
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
   return (
     <div aria-hidden className="scene-mask pointer-events-none fixed inset-0 -z-10">
       <Canvas
         camera={{ position: [0, 0, 10], fov: 60 }}
-        dpr={[1, 1.5]}
+        dpr={isMobile ? [1, 1] : [1, 1.5]}
         frameloop={paused ? "never" : "always"}
         gl={{
           antialias: false,
@@ -38,7 +47,11 @@ export default function BackgroundCanvas({
           gl.setClearColor("#000000", 0);
         }}
       >
-        <ParticleField section={section} theme={theme} />
+        <ParticleField
+          section={section}
+          theme={theme}
+          density={isMobile ? "low" : "high"}
+        />
       </Canvas>
     </div>
   );

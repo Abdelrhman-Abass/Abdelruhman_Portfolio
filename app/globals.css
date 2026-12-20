@@ -18,16 +18,16 @@ html.dark {
   -webkit-mask-image: radial-gradient(
     ellipse at center,
     transparent 0%,
-    transparent 42%,
-    rgba(0, 0, 0, 0.35) 60%,
-    #000 85%
+    transparent 36%,
+    rgba(0, 0, 0, 0.4) 55%,
+    #000 78%
   );
   mask-image: radial-gradient(
     ellipse at center,
     transparent 0%,
-    transparent 42%,
-    rgba(0, 0, 0, 0.35) 60%,
-    #000 85%
+    transparent 36%,
+    rgba(0, 0, 0, 0.4) 55%,
+    #000 78%
   );
 }
 

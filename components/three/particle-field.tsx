@@ -9,12 +9,13 @@ import {
   type SceneSectionId,
 } from "@/content/scene";
 
-const PARTICLE_COUNT = 1800;
-const DUST_COUNT = 360;
+const BASE_PARTICLE_COUNT = 1800;
+const BASE_DUST_COUNT = 360;
 
 type ParticleFieldProps = {
   section: SceneSectionId;
   theme: "light" | "dark";
+  density?: "low" | "high";
 };
 
 function randomDirection(): [number, number, number] {
@@ -97,10 +98,10 @@ function createFormation(
   return positions;
 }
 
-function createDust(): Float32Array {
-  const positions = new Float32Array(DUST_COUNT * 3);
+function createDust(count: number): Float32Array {
+  const positions = new Float32Array(count * 3);
 
-  for (let i = 0; i < DUST_COUNT; i++) {
+  for (let i = 0; i < count; i++) {
     const [dx, dy, dz] = randomDirection();
     const radius = 7 + Math.random() * 5;
     positions[i * 3] = dx * radius;
@@ -146,7 +147,10 @@ function useDotTexture() {
 export default function ParticleField({
   section,
   theme,
+  density = "high",
 }: ParticleFieldProps) {
+  const particleCount = density === "low" ? 700 : BASE_PARTICLE_COUNT;
+  const dustCount = density === "low" ? 140 : BASE_DUST_COUNT;
   const geometryRef = useRef<THREE.BufferGeometry>(null);
   const groupRef = useRef<THREE.Group>(null);
   const materialRef = useRef<THREE.PointsMaterial>(null);
@@ -160,22 +164,22 @@ export default function ParticleField({
   const formations = useMemo(() => {
     const result = {} as Record<SceneSectionId, Float32Array>;
     for (const item of sceneSections) {
-      result[item.id] = createFormation(item.formation, PARTICLE_COUNT);
+      result[item.id] = createFormation(item.formation, particleCount);
     }
     return result;
-  }, []);
+  }, [particleCount]);
 
   const initialPositions = useMemo(() => formations.home.slice(), [formations]);
 
   const speeds = useMemo(() => {
-    const values = new Float32Array(PARTICLE_COUNT);
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const values = new Float32Array(particleCount);
+    for (let i = 0; i < particleCount; i++) {
       values[i] = 0.6 + Math.random() * 0.8;
     }
     return values;
-  }, []);
+  }, [particleCount]);
 
-  const dustPositions = useMemo(() => createDust(), []);
+  const dustPositions = useMemo(() => createDust(dustCount), [dustCount]);
 
   const accent =
     sceneSections.find((item) => item.id === section)?.accent ?? "#8b5cf6";
@@ -205,7 +209,7 @@ export default function ParticleField({
       definition.geometry.dispose();
       const material = new THREE.LineBasicMaterial({
         transparent: true,
-        opacity: theme === "dark" ? 0.16 : 0.13,
+        opacity: theme === "dark" ? 0.22 : 0.2,
       });
       const lines = new THREE.LineSegments(edges, material);
       lines.position.set(
@@ -251,7 +255,7 @@ export default function ParticleField({
       const array = attribute.array as Float32Array;
       const baseSpeed = Math.min(1, clampedDelta * 1.8);
 
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
+      for (let i = 0; i < particleCount; i++) {
         const speed = baseSpeed * speeds[i];
         const offset = i * 3;
         array[offset] += (target[offset] - array[offset]) * speed;
@@ -271,7 +275,7 @@ export default function ParticleField({
         materialRef.current.color.lerp(targetColor, 0.04);
       }
       materialRef.current.opacity =
-        (theme === "dark" ? 0.42 : 0.24) + Math.sin(time * 0.7) * 0.02;
+        (theme === "dark" ? 0.5 : 0.4) + Math.sin(time * 0.7) * 0.02;
     }
 
     if (dustMaterialRef.current) {
@@ -281,7 +285,7 @@ export default function ParticleField({
         dustMaterialRef.current.color.lerp(targetColor, 0.03);
       }
       dustMaterialRef.current.opacity =
-        theme === "dark" ? 0.18 : 0.11;
+        theme === "dark" ? 0.22 : 0.16;
     }
 
     shapes.forEach(({ lines, speed }) => {
@@ -345,7 +349,7 @@ export default function ParticleField({
           ref={materialRef}
           map={dotTexture}
           alphaTest={0.01}
-          size={0.075}
+          size={theme === "dark" ? 0.08 : 0.1}
           transparent
           depthWrite={false}
           blending={
@@ -366,7 +370,7 @@ export default function ParticleField({
           ref={dustMaterialRef}
           map={dotTexture}
           alphaTest={0.01}
-          size={0.16}
+          size={theme === "dark" ? 0.17 : 0.2}
           transparent
           depthWrite={false}
           blending={
