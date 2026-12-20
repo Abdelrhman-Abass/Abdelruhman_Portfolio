@@ -81,7 +81,6 @@ export default function ProjectCard({
       <TiltCard strength={4}>
         <Link
           href={href}
-          aria-label={`${title} – read the case study`}
           className={`group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 md:flex-row ${
             reverse ? "md:flex-row-reverse" : ""
           }`}
@@ -136,7 +135,6 @@ export default function ProjectCard({
     <TiltCard strength={6}>
       <Link
         href={href}
-        aria-label={`${title} – read the case study`}
         className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
       >
       <div className="relative aspect-video w-full overflow-hidden bg-gray-900">

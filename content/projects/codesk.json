@@ -22,9 +22,14 @@
   "order": 5,
   "cover": {
     "src": "/projects/codesk/cover.png",
-    "alt": "A wooden desk with a lamp, an open notebook and a pencil holder – the CoDesk landing hero image"
+    "alt": "CoDesk landing page with the headline 'Every session, priced and invoiced from the same record.' and a live session card"
   },
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "/projects/codesk/screen-1.png",
+      "alt": "CoDesk live demo showing a 2:46 session at a tiered hourly rate with an auto-drafted invoice preview totalling 31.77"
+    }
+  ],
   "links": {},
   "description": "CoDesk runs the day-to-day of a coworking space: bookings, check-in, sessions, pricing, vouchers and invoicing. The landing page includes a live demo that walks a session through to its invoice.",
   "problem": "Coworking spaces often re-key bookings, session time and pricing between tools, so invoices drift from what members actually used.",
@@ -43,5 +48,5 @@
     "Modernized the Next.js web app: dashboard hooks moved to TanStack Query, a redesigned landing page with a live pricing demo, per-page SEO metadata, sitemap/robots/OG images and error boundaries.",
     "Fixed booking, invoice and payment edge cases with row locking, unique-constraint retries and pinned hot-path indexes, backed by server test suites."
   ],
-  "_review": "REVIEW: contribution bullets are drafted from the code and git history – please verify before publishing. The live-demo screenshot was not found in public/ – please add it."
+  "_review": "REVIEW: contribution bullets are drafted from the code and git history – please verify before publishing."
 }

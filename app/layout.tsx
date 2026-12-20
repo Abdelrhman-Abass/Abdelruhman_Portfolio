@@ -9,7 +9,6 @@ import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import MotionProvider from "@/components/motion-provider";
 import SceneBackground from "@/components/three/background";
-import ScrollProgress from "@/components/scroll-progress";
 import StructuredData from "@/components/structured-data";
 import SectionAnchors from "@/components/section-anchors";
 import { siteName, siteUrl } from "@/lib/site";
@@ -89,7 +88,6 @@ export default function RootLayout({
         <ThemeContextProvider>
           <ActiveSectionContextProvider>
             <MotionProvider>
-              <ScrollProgress />
               <SceneBackground />
               <Header />
               {children}

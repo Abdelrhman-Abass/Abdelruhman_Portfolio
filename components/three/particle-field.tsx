@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import {
   sceneSections,
@@ -10,6 +10,7 @@ import {
 } from "@/content/scene";
 
 const PARTICLE_COUNT = 1400;
+const DUST_COUNT = 320;
 
 type ParticleFieldProps = {
   section: SceneSectionId;
@@ -47,8 +48,7 @@ function createFormation(
       case "spiral": {
         const radius = 1.5 + Math.random() * 5.5;
         const arm = Math.floor(Math.random() * 3) * ((Math.PI * 2) / 3);
-        const angle =
-          radius * 0.9 + arm + (Math.random() - 0.5) * 0.6;
+        const angle = radius * 0.9 + arm + (Math.random() - 0.5) * 0.6;
         x = Math.cos(angle) * radius;
         z = Math.sin(angle) * radius;
         y = (Math.random() - 0.5) * 1.2 * (1 - radius / 8);
@@ -97,12 +97,64 @@ function createFormation(
   return positions;
 }
 
+function createDust(): Float32Array {
+  const positions = new Float32Array(DUST_COUNT * 3);
+
+  for (let i = 0; i < DUST_COUNT; i++) {
+    const [dx, dy, dz] = randomDirection();
+    const radius = 7 + Math.random() * 5;
+    positions[i * 3] = dx * radius;
+    positions[i * 3 + 1] = dy * radius * 0.65;
+    positions[i * 3 + 2] = dz * radius * 0.6;
+  }
+
+  return positions;
+}
+
+function useDotTexture() {
+  const texture = useMemo(() => {
+    const size = 64;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d")!;
+    const gradient = context.createRadialGradient(
+      size / 2,
+      size / 2,
+      0,
+      size / 2,
+      size / 2,
+      size / 2
+    );
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(0.35, "rgba(255,255,255,0.85)");
+    gradient.addColorStop(1, "rgba(255,255,255,0)");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, size, size);
+    const canvasTexture = new THREE.CanvasTexture(canvas);
+    canvasTexture.needsUpdate = true;
+    return canvasTexture;
+  }, []);
+
+  useEffect(() => {
+    return () => texture.dispose();
+  }, [texture]);
+
+  return texture;
+}
+
 export default function ParticleField({
   section,
   theme,
 }: ParticleFieldProps) {
   const geometryRef = useRef<THREE.BufferGeometry>(null);
   const groupRef = useRef<THREE.Group>(null);
+  const materialRef = useRef<THREE.PointsMaterial>(null);
+  const dustMaterialRef = useRef<THREE.PointsMaterial>(null);
+  const dustRef = useRef<THREE.Points>(null);
+  const colorReady = useRef(false);
+
+  const dotTexture = useDotTexture();
 
   const formations = useMemo(() => {
     const result = {} as Record<SceneSectionId, Float32Array>;
@@ -113,26 +165,103 @@ export default function ParticleField({
   }, []);
 
   const initialPositions = useMemo(() => formations.home.slice(), [formations]);
+
+  const speeds = useMemo(() => {
+    const values = new Float32Array(PARTICLE_COUNT);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      values[i] = 0.6 + Math.random() * 0.8;
+    }
+    return values;
+  }, []);
+
+  const dustPositions = useMemo(() => createDust(), []);
+
   const accent =
     sceneSections.find((item) => item.id === section)?.accent ?? "#8b5cf6";
+  const targetColor = useMemo(() => new THREE.Color(accent), [accent]);
+
+  const wireframe = useMemo(() => {
+    const source = new THREE.IcosahedronGeometry(6.4, 1);
+    const edges = new THREE.EdgesGeometry(source);
+    source.dispose();
+    const material = new THREE.LineBasicMaterial({
+      transparent: true,
+      opacity: theme === "dark" ? 0.14 : 0.08,
+    });
+    return new THREE.LineSegments(edges, material);
+  }, [theme]);
+
+  useEffect(() => {
+    return () => {
+      wireframe.geometry.dispose();
+      (wireframe.material as THREE.Material).dispose();
+    };
+  }, [wireframe]);
 
   useFrame((state, delta) => {
     const clampedDelta = Math.min(delta, 1 / 30);
     const geometry = geometryRef.current;
     const target = formations[section];
+    const time = state.clock.elapsedTime;
 
     if (geometry) {
       const attribute = geometry.getAttribute(
         "position"
       ) as THREE.BufferAttribute;
       const array = attribute.array as Float32Array;
-      const speed = Math.min(1, clampedDelta * 1.8);
+      const baseSpeed = Math.min(1, clampedDelta * 1.8);
 
-      for (let i = 0; i < array.length; i++) {
-        array[i] += (target[i] - array[i]) * speed;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const speed = baseSpeed * speeds[i];
+        const offset = i * 3;
+        array[offset] += (target[offset] - array[offset]) * speed;
+        array[offset + 1] +=
+          (target[offset + 1] - array[offset + 1]) * speed;
+        array[offset + 2] +=
+          (target[offset + 2] - array[offset + 2]) * speed;
       }
 
       attribute.needsUpdate = true;
+    }
+
+    if (materialRef.current) {
+      if (!colorReady.current) {
+        materialRef.current.color.copy(targetColor);
+      } else {
+        materialRef.current.color.lerp(targetColor, 0.04);
+      }
+      materialRef.current.opacity =
+        (theme === "dark" ? 0.42 : 0.18) + Math.sin(time * 0.7) * 0.02;
+    }
+
+    if (dustMaterialRef.current) {
+      if (!colorReady.current) {
+        dustMaterialRef.current.color.copy(targetColor);
+      } else {
+        dustMaterialRef.current.color.lerp(targetColor, 0.03);
+      }
+      dustMaterialRef.current.opacity =
+        theme === "dark" ? 0.18 : 0.08;
+    }
+
+    if (!colorReady.current && materialRef.current) {
+      (wireframe.material as THREE.LineBasicMaterial).color.copy(targetColor);
+      colorReady.current = true;
+    } else {
+      (wireframe.material as THREE.LineBasicMaterial).color.lerp(
+        targetColor,
+        0.03
+      );
+    }
+
+    wireframe.rotation.y += clampedDelta * 0.025;
+    wireframe.rotation.x += clampedDelta * 0.008;
+    wireframe.scale.setScalar(1 + Math.sin(time * 0.25) * 0.04);
+
+    if (dustRef.current) {
+      dustRef.current.rotation.y -= clampedDelta * 0.012;
+      dustRef.current.rotation.x =
+        Math.sin(time * 0.06) * 0.08;
     }
 
     if (groupRef.current) {
@@ -152,6 +281,8 @@ export default function ParticleField({
 
   return (
     <group ref={groupRef} rotation={[0.2, 0, 0]}>
+      <primitive object={wireframe} />
+
       <points frustumCulled={false}>
         <bufferGeometry ref={geometryRef}>
           <bufferAttribute
@@ -160,15 +291,35 @@ export default function ParticleField({
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.045}
-          color={accent}
+          ref={materialRef}
+          map={dotTexture}
+          alphaTest={0.01}
+          size={0.075}
           transparent
-          opacity={theme === "dark" ? 0.55 : 0.28}
           depthWrite={false}
           blending={
-            theme === "dark"
-              ? THREE.AdditiveBlending
-              : THREE.NormalBlending
+            theme === "dark" ? THREE.AdditiveBlending : THREE.NormalBlending
+          }
+          sizeAttenuation
+        />
+      </points>
+
+      <points ref={dustRef} frustumCulled={false}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            args={[dustPositions, 3]}
+          />
+        </bufferGeometry>
+        <pointsMaterial
+          ref={dustMaterialRef}
+          map={dotTexture}
+          alphaTest={0.01}
+          size={0.16}
+          transparent
+          depthWrite={false}
+          blending={
+            theme === "dark" ? THREE.AdditiveBlending : THREE.NormalBlending
           }
           sizeAttenuation
         />

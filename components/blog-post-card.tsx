@@ -16,7 +16,6 @@ export default function BlogPostCard({ post }: { post: MediumPost }) {
       href={post.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${post.title} – read on Medium (opens in a new tab)`}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
     >
       <div className="relative aspect-video w-full overflow-hidden bg-gray-900">

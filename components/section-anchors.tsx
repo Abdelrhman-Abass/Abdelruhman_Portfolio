@@ -18,9 +18,11 @@ export default function SectionAnchors() {
 
   return (
     <div aria-hidden className="sr-only">
-      {links.map((link) => (
-        <span key={link.hash} id={link.hash.slice(1)} />
-      ))}
+      {links
+        .filter((link) => link.href.startsWith("#"))
+        .map((link) => (
+          <span key={link.href} id={link.href.slice(1)} />
+        ))}
     </div>
   );
 }

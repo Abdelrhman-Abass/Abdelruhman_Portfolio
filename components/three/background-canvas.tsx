@@ -24,7 +24,7 @@ export default function BackgroundCanvas({
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+    <div aria-hidden className="scene-mask pointer-events-none fixed inset-0 -z-10">
       <Canvas
         camera={{ position: [0, 0, 10], fov: 60 }}
         dpr={[1, 1.5]}
