@@ -45,7 +45,7 @@ export const profile = {
     "Abdelrahman Abass smiling at the ECPC 2023 finals, wearing a black ACPC t-shirt and a red finalist lanyard, outdoors at night.",
   email: "abdelruhman.abas@gmail.com",
   cvUrl:
-    "https://drive.google.com/file/d/1AfZV5FxAeaqHWizVkvo857pSa0xp0XDM/view?usp=sharing",
+    "https://drive.google.com/file/d/1Iko02N9LIHiySBQHjb4YN1YLy-yia22l/view?usp=sharing",
   mediumUrl: "https://medium.com/@abdelruhman.abas",
   linkedinUrl: "https://www.linkedin.com/in/abdelrahman-abass/",
   githubUrl: "https://github.com/Abdelrhman-Abass",
