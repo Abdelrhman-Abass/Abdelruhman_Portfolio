@@ -21,7 +21,7 @@ const inter = Inter({
 
 const title = "Abdelrahman Abass | Full-Stack Engineer";
 const description =
-  "Abdelrahman Abass is a Full-Stack Engineer with 3 years of experience building multi-tenant SaaS, async data pipelines, real-time features and AI integrations. Based in Alexandria, Egypt, open to remote work and relocation.";
+  "Abdelrahman Abass is a Full-Stack Engineer with 3 years of experience building multi-tenant SaaS, async data pipelines, real-time features and AI integrations. Based in Cairo, Egypt, open to remote work and relocation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

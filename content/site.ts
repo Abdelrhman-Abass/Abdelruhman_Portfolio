@@ -39,7 +39,7 @@ export const profile = {
   firstName: "Abdelrahman",
   role: "Full-Stack Engineer",
   yearsOfExperience: 3,
-  location: "Alexandria, Egypt",
+  location: "Cairo, Egypt",
   availability: "Open to relocation and remote",
   portraitAlt:
     "Abdelrahman Abass smiling at the ECPC 2023 finals, wearing a black ACPC t-shirt and a red finalist lanyard, outdoors at night.",
@@ -94,13 +94,13 @@ export const heroContent = {
 
 export const aboutContent = {
   paragraphs: [
-    "I'm Abdelrahman, a Full-Stack Engineer based in Alexandria, Egypt. I've spent three years building web products end to end, and since November 2025 I've been at Planktor, working on a multi-tenant SaaS platform: an async PDF pipeline that handles documents up to 10,000 pages on Google Cloud Run Jobs, pgvector hybrid search, PostgreSQL Row-Level Security, LiveKit meetings with recording, and LLM features in Python/FastAPI.",
-    "Earlier, at IT Legend, I shipped Next.js platforms used by more than 5,000 people, cut page load cost by 95% with code splitting and lazy loading, and built the TypeScript + ShadCN UI component library that made the team 30% faster. I've also led a five-person freelance team through 10+ apps, mentored 150+ students as Technical Head at GDG on Campus Damanhur, and competed as an ICPC regional finalist. I have a BSc in Computer Science from Damanhur University; my graduation project, Rashed, was built by a team of 10 and earned an A+.",
+    "I'm Abdelrahman, a Full-Stack Engineer based in Cairo, Egypt. I've spent three years building web products end to end, and since November 2025 I've been at Planktor, working on a multi-tenant SaaS platform: an async PDF pipeline that handles documents up to 10,000 pages on Google Cloud Run Jobs, pgvector hybrid search, PostgreSQL Row-Level Security, LiveKit meetings with recording, and LLM features in Python/FastAPI.",
+    "Earlier, at IT Legend, I shipped enterprise Next.js platforms, improved performance by 95% with code splitting and lazy loading, and built the TypeScript + ShadCN UI component library that made the team 30% faster. I've also led a five-person freelance team through 10+ apps, mentored 150+ students as Technical Head at GDG on Campus Damanhur, and competed as an ICPC regional finalist. I have a BSc in Computer Science from Damanhur University; my graduation project, Rashed, was built by a team of 10 and earned an A+.",
   ],
   proofPoints: [
-    { value: "3 yrs", label: "shipping production web apps" },
-    { value: "10K", label: "pages per document in the PDF pipeline" },
-    { value: "5K+", label: "users on Next.js platforms I built" },
+    { value: "3 yrs", label: "shipping production SaaS end to end" },
+    { value: "3+", label: "enterprise Next.js platforms" },
+    { value: "10+", label: "full-stack apps delivered as tech lead" },
     { value: "150+", label: "developers mentored at GDG Damanhur" },
   ],
 } as const;

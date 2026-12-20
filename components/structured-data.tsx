@@ -13,7 +13,7 @@ export default function StructuredData() {
     email: `mailto:${profile.email}`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Alexandria",
+      addressLocality: "Cairo",
       addressCountry: "EG",
     },
     worksFor: {
