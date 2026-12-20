@@ -1,11 +1,13 @@
 export type SkillGroup = {
   name: string;
+  color: string;
   skills: string[];
 };
 
 export const skillGroups: SkillGroup[] = [
   {
     name: "Frontend",
+    color: "#8b5cf6",
     skills: [
       "Next.js",
       "React.js",
@@ -23,6 +25,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Backend",
+    color: "#06b6d4",
     skills: [
       "Node.js",
       "NestJS",
@@ -36,10 +39,12 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Data",
+    color: "#f59e0b",
     skills: ["PostgreSQL", "pgvector", "MongoDB", "Redis", "SQL"],
   },
   {
     name: "Cloud & DevOps",
+    color: "#10b981",
     skills: [
       "Google Cloud Platform",
       "Cloud Run",
@@ -52,6 +57,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "AI",
+    color: "#ec4899",
     skills: [
       "LLM integration",
       "Hybrid search (pgvector)",

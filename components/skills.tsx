@@ -5,6 +5,7 @@ import SectionHeading from "./section-heading";
 import { skillGroups } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
+import SkillsConstellation from "./three/skills-constellation";
 
 const fadeInAnimationVariants = {
   initial: {
@@ -31,6 +32,8 @@ export default function Skills() {
     >
       <SectionHeading>My skills</SectionHeading>
 
+      <SkillsConstellation groups={skillGroups} />
+
       <div className="space-y-4 text-left">
         {skillGroups.map((group) => (
           <motion.div
@@ -40,7 +43,12 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50">
+            <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50">
+              <span
+                aria-hidden
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: group.color }}
+              />
               {group.name}
             </h3>
             <ul className="flex flex-wrap gap-2 text-base text-gray-800 dark:text-white/80">

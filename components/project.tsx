@@ -2,6 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { BsArrowRight } from "react-icons/bs";
 import type { Project } from "@/lib/project-types";
 
@@ -10,6 +18,52 @@ type ProjectCardProps = {
   variant?: "featured" | "compact";
   reverse?: boolean;
 };
+
+function TiltCard({
+  children,
+  strength,
+}: {
+  children: ReactNode;
+  strength: number;
+}) {
+  const reducedMotion = useReducedMotion();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(
+    useTransform(y, [-0.5, 0.5], [strength, -strength]),
+    { stiffness: 250, damping: 24 }
+  );
+  const rotateY = useSpring(
+    useTransform(x, [-0.5, 0.5], [-strength, strength]),
+    { stiffness: 250, damping: 24 }
+  );
+
+  return (
+    <motion.div
+      className="h-full"
+      onPointerMove={(event) => {
+        if (reducedMotion || event.pointerType === "touch") {
+          return;
+        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        x.set((event.clientX - rect.left) / rect.width - 0.5);
+        y.set((event.clientY - rect.top) / rect.height - 0.5);
+      }}
+      onPointerLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 1200,
+        transformStyle: "preserve-3d",
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function ProjectCard({
   project,
@@ -21,13 +75,14 @@ export default function ProjectCard({
 
   if (variant === "featured") {
     return (
-      <Link
-        href={href}
-        aria-label={`${title} – read the case study`}
-        className={`group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 md:flex-row ${
-          reverse ? "md:flex-row-reverse" : ""
-        }`}
-      >
+      <TiltCard strength={4}>
+        <Link
+          href={href}
+          aria-label={`${title} – read the case study`}
+          className={`group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 md:flex-row ${
+            reverse ? "md:flex-row-reverse" : ""
+          }`}
+        >
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-900 md:aspect-auto md:w-1/2">
           <Image
             src={cover.src}
@@ -67,15 +122,17 @@ export default function ProjectCard({
           </span>
         </div>
       </Link>
+      </TiltCard>
     );
   }
 
   return (
-    <Link
-      href={href}
-      aria-label={`${title} – read the case study`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-    >
+    <TiltCard strength={6}>
+      <Link
+        href={href}
+        aria-label={`${title} – read the case study`}
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+      >
       <div className="relative aspect-video w-full overflow-hidden bg-gray-900">
         <Image
           src={cover.src}
@@ -105,5 +162,6 @@ export default function ProjectCard({
         </ul>
       </div>
     </Link>
+    </TiltCard>
   );
 }
