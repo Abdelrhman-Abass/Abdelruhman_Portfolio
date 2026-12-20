@@ -1,0 +1,29 @@
+{
+  "slug": "rashed",
+  "title": "Rashed – AI Fake News Detection",
+  "summary": "AI-powered fake news detection web app integrating Hugging Face NLP models and real-time dashboards. Awarded A+ for innovation and UX.",
+  "role": "Full-Stack Developer",
+  "year": "2025",
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Express",
+    "Python",
+    "BERT"
+  ],
+  "tags": ["AI", "Full-Stack", "Graduation Project"],
+  "featured": true,
+  "order": 3,
+  "cover": {
+    "src": "/projects/rashed/cover.png",
+    "alt": "Rashed fake-news detector dashboard with an article input and credibility result"
+  },
+  "screenshots": [],
+  "links": {
+    "github": "https://github.com/Abdelrhman-Abass/Rashed-GradALL"
+  },
+  "description": "My graduation project, built with a team of 10: a web app that helps readers check whether a news article is likely to be real or fake, with dashboards for the results.",
+  "problem": "Readers needed a quick, understandable signal about whether a news article was trustworthy, without reading a model output.",
+  "result": "Integrated Hugging Face NLP models into a Next.js and Express app with a real-time dashboard. The project was graded A+ for innovation and UX."
+}

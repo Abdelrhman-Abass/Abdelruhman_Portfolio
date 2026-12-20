@@ -1,0 +1,22 @@
+{
+  "slug": "property-search",
+  "title": "Property Search Optimization",
+  "summary": "Optimized a legacy real estate platform to achieve 95%+ Lighthouse scores and 100% accessibility using SSR and code cleanup.",
+  "role": "Front-End Developer",
+  "year": "2025",
+  "stack": ["Next.js", "TypeScript", "Tailwind", "React Query", "Docker"],
+  "tags": ["Frontend", "Real Estate", "Performance"],
+  "featured": true,
+  "order": 2,
+  "cover": {
+    "src": "/projects/property-search/cover.webp",
+    "alt": "Property Search logo on a light background"
+  },
+  "screenshots": [],
+  "links": {
+    "live": "https://property-search.com/"
+  },
+  "description": "A legacy real estate search product that needed to feel fast again. I focused on rendering strategy, accessibility and removing code that no longer earned its place.",
+  "problem": "The app was slow, hard to maintain and fell short on accessibility, which hurt both users and search visibility.",
+  "result": "Moved key pages to SSR, cleaned up the codebase and reached 95%+ Lighthouse scores with 100% accessibility."
+}

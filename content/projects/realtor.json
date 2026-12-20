@@ -1,0 +1,22 @@
+{
+  "slug": "realtor",
+  "title": "Realtor",
+  "summary": "Real estate app for property management with CRUD operations, authentication, and responsive UI.",
+  "role": "Front-End Developer",
+  "year": "2024",
+  "stack": ["React", "Firebase", "SQL", "Tailwind"],
+  "tags": ["Full-Stack", "Real Estate"],
+  "featured": false,
+  "order": 8,
+  "cover": {
+    "src": "/projects/realtor/cover.png",
+    "alt": "Realtor app property listing with filters and a map preview"
+  },
+  "screenshots": [],
+  "links": {
+    "github": "https://github.com/Abdelrhman-Abass/Relator-V2"
+  },
+  "description": "A property management app for creating, editing and browsing listings.",
+  "problem": "Property managers needed a simple way to manage listings and sign in securely.",
+  "result": "Built CRUD flows, Firebase authentication and a responsive interface."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "digital-hippo",
+  "title": "Digital Hippo",
+  "summary": "Modern e-commerce app with CMS, CRUD operations, authentication, and payment system.",
+  "role": "Full-Stack Developer",
+  "year": "2024",
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "MongoDB",
+    "Payload CMS",
+    "Stripe"
+  ],
+  "tags": ["Full-Stack", "E-commerce", "CMS"],
+  "featured": false,
+  "order": 6,
+  "cover": {
+    "src": "/projects/digital-hippo/cover.jpg",
+    "alt": "Digital Hippo storefront homepage with featured products"
+  },
+  "screenshots": [],
+  "links": {
+    "github": "https://github.com/Abdelrhman-Abass/digital-hippo"
+  },
+  "description": "A commerce app where the store owner can edit content and products without touching the code.",
+  "problem": "The store needed editable content and product data without redeploys, plus a checkout users could trust.",
+  "result": "Built the store with Payload CMS, authentication, CRUD flows and Stripe payments."
+}

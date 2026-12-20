@@ -1,0 +1,29 @@
+{
+  "slug": "borcella",
+  "title": "Borcella – E-Commerce Platform",
+  "summary": "Full e-commerce system with customer and admin panels, secure payments, and responsive design.",
+  "role": "Full-Stack Developer",
+  "year": "2024",
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "MongoDB",
+    "Tailwind",
+    "Shadcn UI",
+    "Stripe"
+  ],
+  "tags": ["Full-Stack", "E-commerce"],
+  "featured": false,
+  "order": 4,
+  "cover": {
+    "src": "/projects/borcella/cover.png",
+    "alt": "Borcella storefront branding with a shopping cart"
+  },
+  "screenshots": [],
+  "links": {
+    "github": "https://github.com/Abdelrhman-Abass/Borcella_Store"
+  },
+  "description": "An end-to-end store: a shopping experience for customers and an admin area for managing products and orders.",
+  "problem": "Small shops needed a complete storefront with payments and an admin panel without stitching together several tools.",
+  "result": "Delivered customer and admin experiences, Stripe checkout and a responsive interface in one codebase."
+}

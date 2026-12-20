@@ -1,0 +1,29 @@
+{
+  "slug": "instagram-clone",
+  "title": "Instagram Clone",
+  "summary": "Social media platform for creating and browsing posts with authentication and optimized data fetching.",
+  "role": "Full-Stack Developer",
+  "year": "2024",
+  "stack": [
+    "React",
+    "TypeScript",
+    "React Query",
+    "Appwrite",
+    "Tailwind",
+    "Shadcn UI"
+  ],
+  "tags": ["Full-Stack", "Social"],
+  "featured": false,
+  "order": 7,
+  "cover": {
+    "src": "/projects/instagram-clone/cover.png",
+    "alt": "Instagram clone feed and login screen in a dark interface"
+  },
+  "screenshots": [],
+  "links": {
+    "github": "https://github.com/Abdelrhman-Abass/instagram"
+  },
+  "description": "A focused clone of Instagram's core loop: sign in, create a post, browse the feed.",
+  "problem": "Wanted to practice auth, file storage and cache-friendly data fetching in a realistic social feed.",
+  "result": "Shipped authentication, post creation and a feed backed by React Query and Appwrite."
+}

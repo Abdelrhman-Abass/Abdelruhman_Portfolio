@@ -1,0 +1,22 @@
+{
+  "slug": "jobboard",
+  "title": "JobBoard",
+  "summary": "Responsive job platform with authentication, job creation, and Django REST integration.",
+  "role": "Full-Stack Developer",
+  "year": "2023",
+  "stack": ["Python", "Django", "JavaScript", "Sass"],
+  "tags": ["Full-Stack", "Jobs"],
+  "featured": false,
+  "order": 9,
+  "cover": {
+    "src": "/projects/jobboard/cover.png",
+    "alt": "Job board interface with a list of open roles and a search bar"
+  },
+  "screenshots": [],
+  "links": {
+    "github": "https://github.com/Abdelrhman-Abass/job-board-django"
+  },
+  "description": "A job board where employers can post roles and candidates can browse them.",
+  "problem": "Wanted a single place to publish and browse job openings with authentication.",
+  "result": "Connected a Django REST API to a responsive, Sass-styled front end with job creation and login."
+}

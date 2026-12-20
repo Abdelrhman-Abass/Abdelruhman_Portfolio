@@ -1,66 +1,109 @@
 "use client";
 
-import { useRef } from "react";
-import { projectsData } from "@/lib/data";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
+import { BsArrowRight } from "react-icons/bs";
+import type { Project } from "@/lib/project-types";
 
-type ProjectProps = (typeof projectsData)[number];
+type ProjectCardProps = {
+  project: Project;
+  variant?: "featured" | "compact";
+  reverse?: boolean;
+};
 
-export default function Project({
-  title,
-  description,
-  tags,
-  imageUrl,
-  imageAlt,
-  href,
-}: ProjectProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["0 1", "1.33 1"],
-  });
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
+export default function ProjectCard({
+  project,
+  variant = "compact",
+  reverse = false,
+}: ProjectCardProps) {
+  const { slug, title, summary, cover, tags, year, role } = project;
+  const href = `/projects/${slug}`;
 
-  return (
-    <motion.article
-      ref={ref}
-      style={{ scale: scaleProgress }}
-      className="group mb-3 last:mb-0 sm:mb-8"
-    >
+  if (variant === "featured") {
+    return (
       <Link
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${title} – opens in a new tab`}
-        className="relative block max-w-[42rem] overflow-hidden rounded-lg border border-black/5 bg-gray-100 outline-none transition hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-gray-500 sm:h-[20rem] sm:pr-8 sm:group-even:pl-8 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+        aria-label={`${title} – read the case study`}
+        className={`group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 md:flex-row ${
+          reverse ? "md:flex-row-reverse" : ""
+        }`}
       >
-        <Image
-          src={imageUrl}
-          alt={imageAlt}
-          quality={95}
-          sizes="(max-width: 640px) 100vw, 452px"
-          className="w-full rounded-t-lg shadow-2xl transition group-hover:scale-[1.04] sm:absolute sm:-right-40 sm:top-8 sm:w-[28.25rem] sm:group-hover:-translate-x-3 sm:group-hover:translate-y-3 sm:group-hover:-rotate-2 sm:group-even:-left-40 sm:group-even:right-[initial] sm:group-even:group-hover:translate-x-3 sm:group-even:group-hover:translate-y-3 sm:group-even:group-hover:rotate-2"
-        />
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-900 md:aspect-auto md:w-1/2">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
+          />
+        </div>
 
-        <div className="flex h-full flex-col px-5 pb-7 pt-4 sm:max-w-[50%] sm:pl-10 sm:pr-2 sm:pt-5 sm:group-even:ml-[18rem]">
-          <h3 className="text-2xl font-semibold">{title}</h3>
-          <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">
-            {description}
+        <div className="flex flex-1 flex-col p-6 sm:p-8">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
+            {year} · {role}
           </p>
-          <ul className="mt-4 flex flex-wrap gap-2 sm:mt-auto">
+          <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{title}</h3>
+          <p className="mt-3 leading-relaxed text-gray-700 dark:text-white/70">
+            {summary}
+          </p>
+
+          <ul className="mt-4 flex flex-wrap gap-2">
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white dark:text-white/70"
+                className="rounded-full bg-gray-900/90 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white dark:bg-white/15 dark:text-white/80"
               >
                 {tag}
               </li>
             ))}
           </ul>
+
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white md:mt-auto">
+            Read the case study
+            <BsArrowRight
+              aria-hidden
+              className="transition group-hover:translate-x-1"
+            />
+          </span>
         </div>
       </Link>
-    </motion.article>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      aria-label={`${title} – read the case study`}
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-black/5 bg-white/70 text-left shadow-sm outline-none transition hover:bg-white focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+    >
+      <div className="relative aspect-video w-full overflow-hidden bg-gray-900">
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
+          {year} · {role}
+        </p>
+        <h3 className="mt-1 text-lg font-semibold">{title}</h3>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-white/70">
+          {summary}
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {tags.slice(0, 3).map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full bg-black/5 px-2 py-0.5 text-[0.65rem] uppercase tracking-wider text-gray-600 dark:bg-white/10 dark:text-white/60"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Link>
   );
 }

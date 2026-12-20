@@ -1,0 +1,22 @@
+{
+  "slug": "artmarket",
+  "title": "ArtMarket",
+  "summary": "Full-stack artwork marketplace built during DEPI internship, integrating payments and admin control.",
+  "role": "Full-Stack Developer",
+  "year": "2024",
+  "stack": ["React", "Express.js", "PostgreSQL", "Tailwind", "Stripe"],
+  "tags": ["Full-Stack", "E-commerce", "Marketplace"],
+  "featured": false,
+  "order": 5,
+  "cover": {
+    "src": "/projects/artmarket/cover.png",
+    "alt": "ArtMarket gallery page with artwork listings and a checkout flow"
+  },
+  "screenshots": [],
+  "links": {
+    "github": "https://github.com/Abdelrhman-Abass/ArtMarket"
+  },
+  "description": "A marketplace where artists list work and buyers check out, built as part of the DEPI internship.",
+  "problem": "Artists needed a place to publish and sell their work, while admins needed oversight of listings and orders.",
+  "result": "Shipped the full-stack marketplace with Stripe payments, an admin area and a responsive gallery."
+}

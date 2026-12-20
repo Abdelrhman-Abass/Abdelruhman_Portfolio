@@ -1,0 +1,29 @@
+{
+  "slug": "it-legend-platform",
+  "title": "IT Legend Platform",
+  "summary": "Course and e-commerce web platform with performance optimizations improving SEO and speed by 95%.",
+  "role": "Front-End Developer",
+  "year": "2025",
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind",
+    "Shadcn UI",
+    "React Query",
+    "Docker"
+  ],
+  "tags": ["Frontend", "E-commerce", "Production"],
+  "featured": true,
+  "order": 1,
+  "cover": {
+    "src": "/projects/it-legend-platform/cover.png",
+    "alt": "IT Legend platform homepage with course cards and an e-commerce header"
+  },
+  "screenshots": [],
+  "links": {
+    "live": "https://itlegend.net/"
+  },
+  "description": "A course and e-commerce platform used by thousands of learners. I worked across the Next.js front end, tightening rendering and bundle size while keeping the product easy to extend.",
+  "problem": "The platform needed faster pages and better SEO without slowing down feature work, and the UI patterns were being rebuilt across the app.",
+  "result": "Optimized rendering, code splitting and lazy loading for a 95% speed improvement, and contributed to a ShadCN-based component approach that made new screens faster to ship."
+}
