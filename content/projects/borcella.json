@@ -14,7 +14,7 @@
   ],
   "tags": ["Full-Stack", "E-commerce"],
   "featured": false,
-  "order": 4,
+  "order": 9,
   "cover": {
     "src": "/projects/borcella/cover.png",
     "alt": "Borcella storefront branding with a shopping cart"

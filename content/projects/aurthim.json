@@ -1,0 +1,65 @@
+{
+  "slug": "aurthim",
+  "title": "Aurthim",
+  "summary": "Digital platform for continuous post-occupancy evaluation (POE) of buildings and workspaces, replacing one-time static reports with living performance insights.",
+  "role": "Full-Stack Developer",
+  "year": "2026",
+  "status": "Pilot",
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Express.js",
+    "Prisma",
+    "PostgreSQL",
+    "Puppeteer",
+    "Docker",
+    "Fly.io"
+  ],
+  "tags": ["Full-Stack", "SaaS", "Data"],
+  "featured": true,
+  "order": 1,
+  "cover": {
+    "src": "/projects/aurthim/cover.png",
+    "alt": "Aurthim marketing homepage with the headline 'Measure. Understand. Improve.' over a dark data-center background"
+  },
+  "screenshots": [
+    {
+      "src": "/projects/aurthim/screen-1.png",
+      "alt": "Aurthim dashboard overview with project, report and submission counts, an evaluation workflow and a recent projects table"
+    },
+    {
+      "src": "/projects/aurthim/screen-2.png",
+      "alt": "Aurthim residential report showing priority issues, section scoring bars and environmental KPIs"
+    },
+    {
+      "src": "/projects/aurthim/screen-3.png",
+      "alt": "Aurthim environmental quality charts for CO2, temperature, humidity, PM 2.5, PM 10 and TVOC by room"
+    },
+    {
+      "src": "/projects/aurthim/screen-4.png",
+      "alt": "Aurthim weather capture page for a residential project with a saved snapshot of temperature, humidity and wind"
+    }
+  ],
+  "links": {
+    "live": "https://app.aurthim.com/"
+  },
+  "description": "Aurthim turns post-occupancy evaluation into an ongoing process. Teams collect structured checklists and occupant surveys, capture weather context and keep a versioned history, then produce client-ready PDF reports with ratings, priority issues and recommendations.",
+  "problem": "Post-occupancy evaluation was delivered as one-off static reports, so building performance data went stale and assessments were hard to compare over time.",
+  "result": "A living POE workflow with six assessment sections, weather context, versioned submissions, shareable client reports and one-click PDF reports. The product is currently in methodology validation and pilot stage.",
+  "features": [
+    "Structured digital POE checklists and occupant surveys",
+    "Six assessment sections with weather context capture",
+    "Versioned submission history",
+    "One-click PDF reports with ratings, priority issues and recommendations",
+    "Shareable client report link",
+    "Auto-save and drafts"
+  ],
+  "contributions": [
+    "Built the residential and office POE report experience in the Next.js app: PDF print pages, section tabs, KPI lists and Recharts-based chart components.",
+    "Implemented survey and mini-survey flows with autosave and a scoring engine, plus Express endpoints for submissions and review decisions.",
+    "Delivered the client feedback and secure report-sharing system end to end (Prisma models, API routes, UI and unit tests) and added the Fly.io deployment config."
+  ],
+  "_review": "REVIEW: contribution bullets are drafted from the code and git history – please verify before publishing."
+}

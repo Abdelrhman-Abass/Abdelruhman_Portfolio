@@ -49,20 +49,27 @@ Content is kept out of components:
   "summary": "One or two sentences for cards and metadata.",
   "role": "Full-Stack Developer",
   "year": "2025",
+  "status": "Live",
   "stack": ["Next.js", "PostgreSQL"],
   "tags": ["Full-Stack", "AI"],
   "featured": false,
   "order": 10,
   "cover": { "src": "/projects/<slug>/cover.png", "alt": "Describe the image" },
+  "coverFit": "cover",
   "screenshots": [
     { "src": "/projects/<slug>/screen-1.png", "alt": "Describe the image" }
   ],
   "links": { "live": "https://example.com", "github": "https://github.com/..." },
+  "note": "Optional callout, e.g. for a private system.",
   "description": "Optional longer overview.",
   "problem": "Optional problem statement.",
-  "result": "Optional outcome."
+  "result": "Optional outcome.",
+  "features": ["Optional feature list."],
+  "contributions": ["Optional contribution bullets."]
 }
 ```
+
+`status` is one of `Live`, `Pilot`, `Private` or `In development` and shows as a badge on cards and detail pages. `coverFit` can be `contain` for logo-style covers. `features` and `contributions` render as extra sections on the detail page.
 
 That's it. The home page (featured card or "More projects" grid), tag filters, the `/projects/<slug>` detail page, its metadata and its Open Graph image are all generated from that file. No component changes are needed.
 

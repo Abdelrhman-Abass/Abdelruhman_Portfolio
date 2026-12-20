@@ -13,7 +13,7 @@
   ],
   "tags": ["Full-Stack", "E-commerce", "CMS"],
   "featured": false,
-  "order": 6,
+  "order": 11,
   "cover": {
     "src": "/projects/digital-hippo/cover.jpg",
     "alt": "Digital Hippo storefront homepage with featured products"

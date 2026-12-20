@@ -1,0 +1,74 @@
+{
+  "slug": "medad",
+  "title": "Medad",
+  "summary": "Bilingual (Arabic/English) AI clinical workspace for healthcare professionals: dictate a case and get a reviewed note, patient instructions and learning material, with sources shown for every answer.",
+  "role": "Full-Stack Developer",
+  "year": "2026",
+  "status": "Live",
+  "stack": [
+    "React",
+    "Vite",
+    "TypeScript",
+    "Tailwind CSS",
+    "Express.js",
+    "Prisma",
+    "PostgreSQL",
+    "OpenAI",
+    "Google Cloud Run",
+    "Docker"
+  ],
+  "tags": ["AI", "Full-Stack", "Healthcare"],
+  "featured": true,
+  "order": 2,
+  "cover": {
+    "src": "/projects/medad/cover.png",
+    "alt": "Medad landing page with the headline 'Dictate the case. Medad does the rest.' and a clinical library preview"
+  },
+  "screenshots": [
+    {
+      "src": "/projects/medad/screen-1.png",
+      "alt": "Medad feature grid covering the clinical assistant, clinical library, smart templates, drug and toxicology tools, calculators and education builder"
+    },
+    {
+      "src": "/projects/medad/screen-2.png",
+      "alt": "Medad Clinical Assistant drafting a discharge summary with suggested medications and follow-up actions"
+    },
+    {
+      "src": "/projects/medad/screen-3.png",
+      "alt": "Medad AI Personal Assistant with a daily briefing, Gmail connection card and email tools"
+    },
+    {
+      "src": "/projects/medad/screen-4.png",
+      "alt": "Medad Clinical Calculator Hub with a burns (TBSA + Parkland) calculator open beside the calculator list"
+    },
+    {
+      "src": "/projects/medad/screen-5.png",
+      "alt": "Medad simulation training screen with a 3D patient model and a live vitals monitor"
+    },
+    {
+      "src": "/projects/medad/screen-6.png",
+      "alt": "Medad Personal Branding Studio form for defining a clinician's persona and content preferences"
+    }
+  ],
+  "links": {
+    "live": "https://medadhealth.com/"
+  },
+  "description": "Medad brings the tools clinicians reach for during a shift into one bilingual workspace, from case notes and patient handouts to a searchable clinical library, calculators and learning material.",
+  "problem": "Clinicians juggle notes, references, calculators and patient instructions across separate tools, and generic AI answers are hard to verify.",
+  "result": "One workspace where a dictated case becomes a reviewed note, patient instructions and learning material, with sources shown for every answer.",
+  "features": [
+    "Clinical assistant: SOAP notes, summaries and handouts through chat or voice",
+    "Clinical library with AI search over your own PDFs and guidelines",
+    "Smart templates",
+    "Drug and toxicology tools",
+    "Clinical calculators",
+    "Education builder (MCQs, flashcards)",
+    "Free tools: Antibiotic Advisor and My On-Call shift calendar"
+  ],
+  "contributions": [
+    "Built and hardened the Express/Prisma backend: authentication, user and settings management, billing and entitlements, RLS-backed tenant access, and the clinical library and clinical tools APIs.",
+    "Migrated frontend features from Base44 to the new backend, including the clinical assistant, library, history and analytics, and Gmail integration.",
+    "Added backend test suites and GCP/Cloud Run deployment and operations documentation."
+  ],
+  "_review": "REVIEW: contribution bullets are drafted from the code and git history – please verify before publishing."
+}

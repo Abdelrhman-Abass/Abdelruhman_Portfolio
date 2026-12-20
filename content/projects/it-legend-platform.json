@@ -14,7 +14,7 @@
   ],
   "tags": ["Frontend", "E-commerce", "Production"],
   "featured": true,
-  "order": 1,
+  "order": 6,
   "cover": {
     "src": "/projects/it-legend-platform/cover.png",
     "alt": "IT Legend platform homepage with course cards and an e-commerce header"

@@ -7,7 +7,7 @@
   "stack": ["React", "Express.js", "PostgreSQL", "Tailwind", "Stripe"],
   "tags": ["Full-Stack", "E-commerce", "Marketplace"],
   "featured": false,
-  "order": 5,
+  "order": 10,
   "cover": {
     "src": "/projects/artmarket/cover.png",
     "alt": "ArtMarket gallery page with artwork listings and a checkout flow"

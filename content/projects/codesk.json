@@ -1,0 +1,47 @@
+{
+  "slug": "codesk",
+  "title": "CoDesk",
+  "summary": "Workspace operations app for coworking and shared-office spaces. Book a desk or room, check a member in, and the session clock, the rate and the invoice are all read from one database, so nothing is re-keyed between steps and the invoice matches what the member was charged.",
+  "role": "Full-Stack Developer",
+  "year": "2026",
+  "status": "In development",
+  "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "NestJS",
+    "Prisma",
+    "PostgreSQL",
+    "Redis",
+    "BullMQ",
+    "Socket.IO"
+  ],
+  "tags": ["Full-Stack", "SaaS", "Bookings"],
+  "featured": true,
+  "order": 5,
+  "cover": {
+    "src": "/projects/codesk/cover.png",
+    "alt": "A wooden desk with a lamp, an open notebook and a pencil holder – the CoDesk landing hero image"
+  },
+  "screenshots": [],
+  "links": {},
+  "description": "CoDesk runs the day-to-day of a coworking space: bookings, check-in, sessions, pricing, vouchers and invoicing. The landing page includes a live demo that walks a session through to its invoice.",
+  "problem": "Coworking spaces often re-key bookings, session time and pricing between tools, so invoices drift from what members actually used.",
+  "result": "A workspace operations app where desk and room bookings, check-in, a live session timer, tiered hourly pricing, vouchers and the drafted invoice all read from one database.",
+  "features": [
+    "Desk and room booking",
+    "Member check-in",
+    "Live session timer",
+    "Tiered hourly pricing that changes with session length",
+    "Vouchers and discounts",
+    "Invoice drafted automatically at checkout",
+    "Landing page with a live demo showing a session turning into an invoice"
+  ],
+  "contributions": [
+    "Built the multi-tenant foundation on the NestJS server: organization-scope guards, composite tenant foreign keys, CSRF/CSP hardening and the analytics service and controllers.",
+    "Modernized the Next.js web app: dashboard hooks moved to TanStack Query, a redesigned landing page with a live pricing demo, per-page SEO metadata, sitemap/robots/OG images and error boundaries.",
+    "Fixed booking, invoice and payment edge cases with row locking, unique-constraint retries and pinned hot-path indexes, backed by server test suites."
+  ],
+  "_review": "REVIEW: contribution bullets are drafted from the code and git history – please verify before publishing. The live-demo screenshot was not found in public/ – please add it."
+}

@@ -14,7 +14,7 @@
   ],
   "tags": ["Full-Stack", "Social"],
   "featured": false,
-  "order": 7,
+  "order": 12,
   "cover": {
     "src": "/projects/instagram-clone/cover.png",
     "alt": "Instagram clone feed and login screen in a dark interface"

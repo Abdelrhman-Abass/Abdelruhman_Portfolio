@@ -1,0 +1,58 @@
+{
+  "slug": "alameingo",
+  "title": "AlameinGo",
+  "summary": "Travel and property marketplace for New Alamein and Egypt's North Coast: holiday rentals, homes for sale and extra services.",
+  "role": "Full-Stack Developer",
+  "year": "2026",
+  "status": "Live",
+  "stack": [
+    "Node.js",
+    "TypeScript",
+    "Express.js",
+    "PostgreSQL",
+    "Preact",
+    "Tailwind CSS",
+    "AWS",
+    "Docker"
+  ],
+  "tags": ["Full-Stack", "Marketplace", "Travel"],
+  "featured": true,
+  "order": 4,
+  "cover": {
+    "src": "/projects/alameingo/cover.png",
+    "alt": "AlameinGo Arabic homepage showing the New Alamein skyline and a travel search bar"
+  },
+  "screenshots": [
+    {
+      "src": "/projects/alameingo/screen-1.png",
+      "alt": "AlameinGo travel destinations grid with city cards for Orlando, Las Vegas, Tokyo, Atlanta, New York, London, Rome, Paris and Dubai"
+    },
+    {
+      "src": "/projects/alameingo/screen-2.png",
+      "alt": "Alamein AI assistant chat page with suggested actions for stays, property and flights"
+    },
+    {
+      "src": "/projects/alameingo/screen-3.png",
+      "alt": "AlameinGo hotel search results with filters, a map and nightly prices"
+    }
+  ],
+  "links": {
+    "live": "https://www.alameingo.com/"
+  },
+  "description": "AlameinGo brings stays, property listings and travel services for New Alamein and the North Coast into one marketplace, with an offer flow for guests and a host portal for managing listings.",
+  "problem": "Visitors to New Alamein and the North Coast had to piece together stays, property listings and services across different sites.",
+  "result": "One marketplace for holiday rentals, homes for sale and extra services, with an offer and counter-offer flow, a host portal with calendar sync and an AI concierge.",
+  "features": [
+    "Stays search with date, guest and amenity filters",
+    "Make an Offer negotiation: guests propose a nightly price and owners accept, decline or counter",
+    "Host portal with pricing, discounts, cancellation policies and Airbnb/Booking.com calendar sync",
+    "AI concierge",
+    "Two-factor sign-in"
+  ],
+  "contributions": [
+    "Worked across the Express/TypeScript server and the Preact client on travel booking: hotel search, filters and galleries, room holds at the displayed price, and fee and price breakdowns.",
+    "Hardened payments and payouts: Paymob reconciliation and recovery, refunds matching the captured amount, owner payout accounting and idempotent amount verification.",
+    "Reduced assistant cost and latency through structural prompt savings, token ceilings, moderation only on flagged messages, and cost and outlier monitoring."
+  ],
+  "_review": "REVIEW: contribution bullets are drafted from the code and git history – please verify before publishing."
+}

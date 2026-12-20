@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { BsArrowLeft, BsArrowRight, BsGithub } from "react-icons/bs";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import ProjectGallery from "@/components/project-gallery";
+import ProjectStatusBadge from "@/components/project-status";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 
 type ProjectPageProps = {
@@ -79,9 +80,12 @@ export default function ProjectPage({ params }: ProjectPageProps) {
       </Link>
 
       <header className="mt-6">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
-          {project.year} · {project.role}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
+            {project.year} · {project.role}
+          </p>
+          {project.status && <ProjectStatusBadge status={project.status} />}
+        </div>
         <h1 className="mt-2 text-3xl font-bold sm:text-5xl">{project.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-gray-700 dark:text-white/70">
           {project.summary}
@@ -113,6 +117,12 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             )}
           </div>
         )}
+
+        {project.note && (
+          <p className="mt-5 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
+            {project.note}
+          </p>
+        )}
       </header>
 
       <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-black/5 bg-gray-900 dark:border-white/10">
@@ -122,7 +132,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           fill
           priority
           sizes="(max-width: 768px) 100vw, 832px"
-          className="object-cover"
+          className={
+            project.coverFit === "contain" ? "object-contain p-6" : "object-cover"
+          }
         />
       </div>
 
@@ -137,6 +149,31 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           <p className="mt-3 leading-relaxed text-gray-700 dark:text-white/70">
             {project.description}
           </p>
+        </section>
+      )}
+
+      {project.features && project.features.length > 0 && (
+        <section aria-labelledby="features-heading" className="mt-10">
+          <h2
+            id="features-heading"
+            className="text-xl font-semibold sm:text-2xl"
+          >
+            Features
+          </h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {project.features.map((feature) => (
+              <li
+                key={feature}
+                className="flex gap-2 rounded-xl border border-black/5 bg-white/70 p-3 text-sm leading-relaxed text-gray-700 dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+              >
+                <span
+                  aria-hidden
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gray-400 dark:bg-white/40"
+                />
+                {feature}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -196,6 +233,31 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           </p>
         </section>
       </div>
+
+      {project.contributions && project.contributions.length > 0 && (
+        <section aria-labelledby="contributions-heading" className="mt-10">
+          <h2
+            id="contributions-heading"
+            className="text-xl font-semibold sm:text-2xl"
+          >
+            My contributions
+          </h2>
+          <ul className="mt-4 space-y-2">
+            {project.contributions.map((contribution) => (
+              <li
+                key={contribution}
+                className="flex gap-3 text-sm leading-relaxed text-gray-700 dark:text-white/70"
+              >
+                <span
+                  aria-hidden
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gray-400 dark:bg-white/40"
+                />
+                {contribution}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="gallery-heading" className="mt-12">
         <h2 id="gallery-heading" className="mb-4 text-xl font-semibold">

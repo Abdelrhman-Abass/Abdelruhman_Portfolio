@@ -14,7 +14,7 @@
   ],
   "tags": ["AI", "Full-Stack", "Graduation Project"],
   "featured": true,
-  "order": 3,
+  "order": 8,
   "cover": {
     "src": "/projects/rashed/cover.png",
     "alt": "Rashed fake-news detector dashboard with an article input and credibility result"

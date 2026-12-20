@@ -7,7 +7,7 @@
   "stack": ["React", "Firebase", "SQL", "Tailwind"],
   "tags": ["Full-Stack", "Real Estate"],
   "featured": false,
-  "order": 8,
+  "order": 13,
   "cover": {
     "src": "/projects/realtor/cover.png",
     "alt": "Realtor app property listing with filters and a map preview"

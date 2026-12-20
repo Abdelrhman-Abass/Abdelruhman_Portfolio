@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { BsArrowRight } from "react-icons/bs";
 import type { Project } from "@/lib/project-types";
+import ProjectStatusBadge from "./project-status";
 
 type ProjectCardProps = {
   project: Project;
@@ -70,8 +71,10 @@ export default function ProjectCard({
   variant = "compact",
   reverse = false,
 }: ProjectCardProps) {
-  const { slug, title, summary, cover, tags, year, role } = project;
+  const { slug, title, summary, cover, tags, year, role, status, coverFit } =
+    project;
   const href = `/projects/${slug}`;
+  const imageFit = coverFit === "contain" ? "object-contain p-6" : "object-cover";
 
   if (variant === "featured") {
     return (
@@ -89,14 +92,17 @@ export default function ProjectCard({
             alt={cover.alt}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className={`${imageFit} transition duration-500 group-hover:scale-105`}
           />
         </div>
 
         <div className="flex flex-1 flex-col p-6 sm:p-8">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
-            {year} · {role}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
+              {year} · {role}
+            </p>
+            {status && <ProjectStatusBadge status={status} />}
+          </div>
           <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{title}</h3>
           <p className="mt-3 leading-relaxed text-gray-700 dark:text-white/70">
             {summary}
@@ -139,13 +145,16 @@ export default function ProjectCard({
           alt={cover.alt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className={`${imageFit} transition duration-500 group-hover:scale-105`}
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
-          {year} · {role}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-white/50">
+            {year} · {role}
+          </p>
+          {status && <ProjectStatusBadge status={status} />}
+        </div>
         <h3 className="mt-1 text-lg font-semibold">{title}</h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-white/70">
           {summary}

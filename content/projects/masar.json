@@ -1,0 +1,47 @@
+{
+  "slug": "masar",
+  "title": "Masar",
+  "summary": "Hospital management and emergency-response platform for hospitals in Saudi Arabia.",
+  "role": "Full-Stack Developer",
+  "year": "2026",
+  "status": "Private",
+  "stack": [
+    "React",
+    "Vite",
+    "TypeScript",
+    "MUI",
+    "NestJS",
+    "Prisma",
+    "PostgreSQL",
+    "LiveKit",
+    "Socket.IO",
+    "Google Cloud",
+    "Docker"
+  ],
+  "tags": ["Full-Stack", "Healthcare", "Real-time"],
+  "featured": true,
+  "order": 3,
+  "coverFit": "contain",
+  "cover": {
+    "src": "/projects/masar/cover.png",
+    "alt": "Masar logo with Arabic and English wordmarks and the tagline 'Critical Pathway Resource Control'"
+  },
+  "screenshots": [],
+  "links": {},
+  "note": "Private system: screenshots and links are not public.",
+  "description": "A hospital management and emergency-response platform. This entry is intentionally high level.",
+  "problem": "Emergency response across hospitals needs a shared, real-time view of incidents, ambulances and command decisions.",
+  "result": "A connected platform with accident detection, live ambulance tracking, disaster command modules, internal video meetings and AI-assisted transcription and audit analysis.",
+  "features": [
+    "Accident detection with live ambulance tracking on a map",
+    "Damage control and disaster control modules",
+    "Internal video meetings built on LiveKit",
+    "AI models for audio transcription and audit analysis"
+  ],
+  "contributions": [
+    "Built the disaster-management module across the NestJS backend and React frontend: incident lifecycle, ambulance assignment state machine, command-room dashboard, map mode, notification gateway and Telegram alerts.",
+    "Worked on the video-call and recording flow, including ticket-recording association, transcription summaries and the related Prisma schema and API changes.",
+    "Applied the MASAR rebrand and contributed admin user tooling and mock seed data."
+  ],
+  "_review": "REVIEW: contribution bullets are drafted from the code and git history – please verify before publishing."
+}
