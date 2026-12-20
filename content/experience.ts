@@ -14,6 +14,10 @@ export type Experience = {
   icon: React.ReactElement;
 };
 
+// The timeline is decorative on this page: the text already says everything.
+const decorativeIcon = (icon: React.ReactElement) =>
+  React.createElement("span", { "aria-hidden": true }, icon);
+
 export const experiencesData: Experience[] = [
   {
     title: "Full-Stack Engineer",
@@ -21,7 +25,7 @@ export const experiencesData: Experience[] = [
     location: "Remote",
     description:
       "Building a multi-tenant SaaS platform. Shipped an async PDF pipeline that processes documents up to 10,000 pages on Google Cloud Run Jobs, pgvector hybrid search, PostgreSQL Row-Level Security for tenant isolation, LiveKit meetings with recording, and LLM features in Python/FastAPI.",
-    icon: React.createElement(CgWorkAlt),
+    icon: decorativeIcon(React.createElement(CgWorkAlt)),
     date: "Nov 2025 – Present",
   },
   {
@@ -30,7 +34,7 @@ export const experiencesData: Experience[] = [
     location: "Remote, Egypt",
     description:
       "Built and optimized Next.js platforms for 5,000+ users, improving performance by 95% through code splitting and lazy loading. Created a TypeScript + ShadCN UI component library that cut development time by 30%.",
-    icon: React.createElement(CgWorkAlt),
+    icon: decorativeIcon(React.createElement(CgWorkAlt)),
     date: "2024 – 2025",
   },
   {
@@ -39,7 +43,7 @@ export const experiencesData: Experience[] = [
     location: "Remote",
     description:
       "Led a team of 5 developers and delivered 10+ full-stack applications. Integrated Stripe, Paymob and PayPal for payments and ran agile delivery with CI/CD.",
-    icon: React.createElement(CgWorkAlt),
+    icon: decorativeIcon(React.createElement(CgWorkAlt)),
     date: "2024 – 2025",
   },
   {
@@ -48,7 +52,7 @@ export const experiencesData: Experience[] = [
     location: "Egypt",
     description:
       "Mentored 150+ students in front-end development and ran workshops on React, Next.js and performance optimization.",
-    icon: React.createElement(SiGreatlearning),
+    icon: decorativeIcon(React.createElement(SiGreatlearning)),
     date: "2023 – 2025",
   },
   {
@@ -57,7 +61,7 @@ export const experiencesData: Experience[] = [
     location: "Remote, Egypt",
     description:
       "Delivered 4+ responsive web apps with REST APIs using React.js and Node.js. Built reusable UI with React Hook Form and TanStack Table in agile sprints.",
-    icon: React.createElement(PiCertificateBold),
+    icon: decorativeIcon(React.createElement(PiCertificateBold)),
     date: "2024",
   },
   {
@@ -66,7 +70,7 @@ export const experiencesData: Experience[] = [
     location: "Egypt",
     description:
       "Reached the ICPC regional finals, sharpening algorithms, problem solving and teamwork through competitive programming.",
-    icon: React.createElement(FcMindMap),
+    icon: decorativeIcon(React.createElement(FcMindMap)),
     date: "2023",
   },
   {
@@ -75,7 +79,7 @@ export const experiencesData: Experience[] = [
     location: "Egypt",
     description:
       "Intensive front-end training in HTML, CSS, JavaScript, Bootstrap and React.js, with hands-on UI projects.",
-    icon: React.createElement(PiCertificateBold),
+    icon: decorativeIcon(React.createElement(PiCertificateBold)),
     date: "2023",
   },
   {
@@ -84,7 +88,7 @@ export const experiencesData: Experience[] = [
     location: "Damanhur, Egypt",
     description:
       "Bachelor's degree in Computer Science, graduated in 2025. Capstone project Rashed, an AI fake-news detector, was built with a team of 10 and graded A+.",
-    icon: React.createElement(LuGraduationCap),
+    icon: decorativeIcon(React.createElement(LuGraduationCap)),
     date: "Graduated 2025",
   },
 ];

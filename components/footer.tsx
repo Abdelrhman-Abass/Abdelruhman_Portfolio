@@ -3,7 +3,7 @@ import { footerContent, profile } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="mb-10 px-4 text-center text-gray-500">
+    <footer className="mb-10 px-4 text-center text-gray-500 dark:text-gray-400">
       <p className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
         {footerContent.tagline}
       </p>

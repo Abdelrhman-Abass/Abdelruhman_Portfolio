@@ -64,7 +64,6 @@ function Constellation({ groups }: { groups: SkillGroup[] }) {
     const material = new THREE.MeshBasicMaterial({
       transparent: true,
       opacity: 0.95,
-      vertexColors: true,
     });
     return new THREE.InstancedMesh(geometry, material, nodes.length);
   }, [nodes.length]);

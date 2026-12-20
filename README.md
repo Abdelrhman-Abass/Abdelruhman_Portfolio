@@ -11,6 +11,11 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Environment variables
+
+- `RESEND_API_KEY` – Resend key for the contact form.
+- `NEXT_PUBLIC_SITE_URL` – the public origin used for canonical URLs, the sitemap, robots and Open Graph metadata (for example `https://abdelrahman.dev`). On Vercel it falls back to `VERCEL_PROJECT_PRODUCTION_URL`; locally it falls back to `http://localhost:3000`.
+
 ## Scripts
 
 - `npm run dev` – start the development server

@@ -27,6 +27,9 @@ export function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
     openGraph: {
       title: project.title,
       description: project.summary,
@@ -66,7 +69,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   const galleryImages = [project.cover, ...project.screenshots];
 
   return (
-    <main id="main" className="mx-auto w-full max-w-[52rem] px-4 pb-28">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[52rem] px-4 pb-28">
       <Link
         href="/#projects"
         className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 outline-none transition hover:text-gray-950 focus-visible:ring-2 focus-visible:ring-gray-500 dark:text-white/60 dark:hover:text-white"

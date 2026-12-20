@@ -15,13 +15,16 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Notes from Abdelrahman Abass on React, Next.js, performance, WebRTC and building for the web.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default async function BlogPage() {
   const { posts, isFallback } = await getMediumPosts();
 
   return (
-    <main id="main" className="mx-auto w-full max-w-[56rem] px-4 pb-28">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[56rem] px-4 pb-28">
       <header className="text-center">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500 dark:text-white/50">
           Writing
@@ -38,6 +41,8 @@ export default async function BlogPage() {
 
       <div className="mt-10">
         {isFallback && <MediumFallbackNote />}
+
+        <h2 className="sr-only">All posts</h2>
 
         {posts.length === 0 ? (
           <BlogEmptyState />
