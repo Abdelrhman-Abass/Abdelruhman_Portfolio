@@ -1,0 +1,40 @@
+[
+  {
+    "title": "The Meeting Was Connected. The Audio Wasn't.",
+    "url": "https://medium.com/@abdelruhman.abas/the-meeting-was-connected-the-audio-wasnt-af8320b2598a",
+    "publishedAt": "2026-12-19T00:01:34.000Z",
+    "categories": ["react", "google-cloud", "webrtc", "networking", "livekit"],
+    "coverImage": "https://cdn-images-1.medium.com/max/1024/1*8Zf7V1VoSeXD7MrcMy07Gg.jpeg",
+    "excerpt": "Both participants had joined the meeting and the connection looked fine, but neither could hear the other. The problem was not in the frontend.",
+    "readTimeMinutes": null
+  },
+  {
+    "title": "Your API Is Fast. So Why Does Your Page Feel Slow?",
+    "url": "https://medium.com/@abdelruhman.abas/your-api-is-fast-so-why-does-your-page-feel-slow-6645c65680a7",
+    "publishedAt": "2026-12-13T12:45:24.000Z",
+    "categories": [
+      "software-engineering",
+      "performance",
+      "javascript",
+      "web-development"
+    ],
+    "coverImage": "https://cdn-images-1.medium.com/max/1024/1*dQtp7-UW23BQD-_59KX0Mg.png",
+    "excerpt": "A page feels slow, so you open the Network tab. Most of the API requests respond in around 100ms, yet the page still takes a long time to become usable.",
+    "readTimeMinutes": null
+  },
+  {
+    "title": "Before You Add useMemo: Find the Re-Render That Actually Hurts",
+    "url": "https://medium.com/@abdelruhman.abas/before-you-add-usememo-find-the-re-render-that-actually-hurts-34530200c938",
+    "publishedAt": "2026-12-12T13:22:14.000Z",
+    "categories": [
+      "web-development",
+      "javascript",
+      "frontend-development",
+      "reactjs",
+      "performance"
+    ],
+    "coverImage": "https://cdn-images-1.medium.com/max/1024/1*GXzTq67gWg4dabxNEvlbRg.png",
+    "excerpt": "A practical guide to profiling React, understanding unnecessary renders, and choosing the right optimization.",
+    "readTimeMinutes": null
+  }
+]

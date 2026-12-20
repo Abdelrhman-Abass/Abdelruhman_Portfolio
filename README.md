@@ -29,6 +29,8 @@ Content is kept out of components:
 - `content/skills.ts` – skill groups
 - `content/projects/<slug>.json` – one file per project
 - `public/projects/<slug>/` – project images
+- `content/medium-fallback.json` – metadata-only Medium posts shown when the feed is unavailable
+- `content/blog-overrides.json` – optional pinned posts for the Blog section
 
 ## Adding a project
 
@@ -62,3 +64,10 @@ That's it. The home page (featured card or "More projects" grid), tag filters, t
 The Open Graph image is rendered from the same JSON by `scripts/generate-og.mjs` into `public/og/projects/<slug>.png` (Noto Sans is embedded, so it looks the same everywhere). `npm run dev` and `npm run build` regenerate it automatically; you can also run `npm run og`.
 
 `featured: true` gives the project a large card; `order` controls the position.
+
+## Blog
+
+The home page and `/blog` read the Medium RSS feed (`https://medium.com/feed/@abdelruhman.abas`) in `lib/medium.ts`. Only metadata is displayed (title, cover, excerpt, date, read time, tags); full articles stay on Medium. The feed is cached for an hour.
+
+- If Medium cannot be reached, `content/medium-fallback.json` is shown instead.
+- To pin posts first, add their Medium URL (or exact title) to `pinned` in `content/blog-overrides.json`, in the order you want them to appear.
