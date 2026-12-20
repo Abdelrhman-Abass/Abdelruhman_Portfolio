@@ -94,14 +94,22 @@ export const heroContent = {
 
 export const aboutContent = {
   paragraphs: [
-    "I'm Abdelrahman, a Full-Stack Engineer based in Cairo, Egypt. I've spent three years building web products end to end, and since November 2025 I've been at Planktor, working on a multi-tenant SaaS platform: an async PDF pipeline that handles documents up to 10,000 pages on Google Cloud Run Jobs, pgvector hybrid search, PostgreSQL Row-Level Security, LiveKit meetings with recording, and LLM features in Python/FastAPI.",
-    "Earlier, at IT Legend, I shipped enterprise Next.js platforms, improved performance by 95% with code splitting and lazy loading, and built the TypeScript + ShadCN UI component library that made the team 30% faster. I've also led a five-person freelance team through 10+ apps, mentored 150+ students as Technical Head at GDG on Campus Damanhur, and competed as an ICPC regional finalist. I have a BSc in Computer Science from Damanhur University; my graduation project, Rashed, was built by a team of 10 and earned an A+.",
+    "I'm Abdelrahman, a Full-Stack Engineer based in Cairo, Egypt. My path started with curiosity: I wanted to know how the apps I used every day were built. That led me to Computer Science, where I found that programming is less about writing code and more about understanding problems, designing solutions, and thinking past the obvious one.",
+    "Over the past three years I've worked across the stack – interfaces, backend architecture, databases and cloud deployments. I enjoy going beyond making things work: understanding why they work, how they behave under pressure, and what it takes to keep them reliable as they grow.",
+    "Competitive programming, including an ICPC regional finalist run, shaped how I approach problems: break them down, understand the constraints, explore approaches, then choose the simplest effective solution. I also enjoy mentoring developers and learning through collaboration – becoming a better engineer is less about collecting technologies and more about developing better ways of thinking.",
+  ],
+  focusAreas: [
+    "Scalable architecture and multi-tenant systems",
+    "Real-time and data-intensive applications",
+    "AI integration and intelligent software",
+    "Performance optimization and clean code",
+    "Maintainable systems that can evolve",
   ],
   proofPoints: [
-    { value: "3 yrs", label: "shipping production SaaS end to end" },
-    { value: "3+", label: "enterprise Next.js platforms" },
+    { value: "3 yrs", label: "building software across the stack" },
     { value: "10+", label: "full-stack apps delivered as tech lead" },
     { value: "150+", label: "developers mentored at GDG Damanhur" },
+    { value: "ICPC", label: "regional finalist" },
   ],
 } as const;
 

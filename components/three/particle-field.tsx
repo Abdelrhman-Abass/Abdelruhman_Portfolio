@@ -9,8 +9,8 @@ import {
   type SceneSectionId,
 } from "@/content/scene";
 
-const PARTICLE_COUNT = 1400;
-const DUST_COUNT = 320;
+const PARTICLE_COUNT = 1800;
+const DUST_COUNT = 360;
 
 type ParticleFieldProps = {
   section: SceneSectionId;
@@ -153,6 +153,7 @@ export default function ParticleField({
   const dustMaterialRef = useRef<THREE.PointsMaterial>(null);
   const dustRef = useRef<THREE.Points>(null);
   const colorReady = useRef(false);
+  const scrollProgress = useRef(0);
 
   const dotTexture = useDotTexture();
 
@@ -180,23 +181,62 @@ export default function ParticleField({
     sceneSections.find((item) => item.id === section)?.accent ?? "#8b5cf6";
   const targetColor = useMemo(() => new THREE.Color(accent), [accent]);
 
-  const wireframe = useMemo(() => {
-    const source = new THREE.IcosahedronGeometry(6.4, 1);
-    const edges = new THREE.EdgesGeometry(source);
-    source.dispose();
-    const material = new THREE.LineBasicMaterial({
-      transparent: true,
-      opacity: theme === "dark" ? 0.14 : 0.12,
+  const shapes = useMemo(() => {
+    const definitions = [
+      {
+        geometry: new THREE.IcosahedronGeometry(6.4, 1),
+        position: [0, 0, 0] as const,
+        speed: 0.025,
+      },
+      {
+        geometry: new THREE.OctahedronGeometry(3.2, 0),
+        position: [-6.2, -3.2, -2] as const,
+        speed: -0.05,
+      },
+      {
+        geometry: new THREE.TorusKnotGeometry(2, 0.45, 64, 8),
+        position: [6.8, 3.4, -3] as const,
+        speed: 0.035,
+      },
+    ];
+
+    return definitions.map((definition) => {
+      const edges = new THREE.EdgesGeometry(definition.geometry);
+      definition.geometry.dispose();
+      const material = new THREE.LineBasicMaterial({
+        transparent: true,
+        opacity: theme === "dark" ? 0.16 : 0.13,
+      });
+      const lines = new THREE.LineSegments(edges, material);
+      lines.position.set(
+        definition.position[0],
+        definition.position[1],
+        definition.position[2]
+      );
+      return { lines, speed: definition.speed };
     });
-    return new THREE.LineSegments(edges, material);
   }, [theme]);
 
   useEffect(() => {
-    return () => {
-      wireframe.geometry.dispose();
-      (wireframe.material as THREE.Material).dispose();
+    const onScroll = () => {
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.current = max > 0 ? window.scrollY / max : 0;
     };
-  }, [wireframe]);
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      shapes.forEach(({ lines }) => {
+        lines.geometry.dispose();
+        (lines.material as THREE.Material).dispose();
+      });
+    };
+  }, [shapes]);
 
   useFrame((state, delta) => {
     const clampedDelta = Math.min(delta, 1 / 30);
@@ -244,24 +284,27 @@ export default function ParticleField({
         theme === "dark" ? 0.18 : 0.11;
     }
 
-    if (!colorReady.current && materialRef.current) {
-      (wireframe.material as THREE.LineBasicMaterial).color.copy(targetColor);
-      colorReady.current = true;
-    } else {
-      (wireframe.material as THREE.LineBasicMaterial).color.lerp(
-        targetColor,
-        0.03
+    shapes.forEach(({ lines, speed }) => {
+      const material = lines.material as THREE.LineBasicMaterial;
+      if (!colorReady.current) {
+        material.color.copy(targetColor);
+      } else {
+        material.color.lerp(targetColor, 0.03);
+      }
+      lines.rotation.y += clampedDelta * speed;
+      lines.rotation.x += clampedDelta * speed * 0.4;
+      lines.scale.setScalar(
+        1 + Math.sin(time * 0.25 + speed * 20) * 0.05
       );
-    }
+    });
 
-    wireframe.rotation.y += clampedDelta * 0.025;
-    wireframe.rotation.x += clampedDelta * 0.008;
-    wireframe.scale.setScalar(1 + Math.sin(time * 0.25) * 0.04);
+    if (!colorReady.current && materialRef.current) {
+      colorReady.current = true;
+    }
 
     if (dustRef.current) {
       dustRef.current.rotation.y -= clampedDelta * 0.012;
-      dustRef.current.rotation.x =
-        Math.sin(time * 0.06) * 0.08;
+      dustRef.current.rotation.x = Math.sin(time * 0.06) * 0.08;
     }
 
     if (groupRef.current) {
@@ -275,13 +318,21 @@ export default function ParticleField({
         -state.pointer.y * 0.12,
         0.04
       );
-      groupRef.current.rotation.z += clampedDelta * 0.015;
+      groupRef.current.rotation.z +=
+        clampedDelta * (0.015 + scrollProgress.current * 0.03);
+      groupRef.current.position.y = THREE.MathUtils.lerp(
+        groupRef.current.position.y,
+        scrollProgress.current * -1.6,
+        0.04
+      );
     }
   });
 
   return (
     <group ref={groupRef} rotation={[0.2, 0, 0]}>
-      <primitive object={wireframe} />
+      {shapes.map(({ lines }, index) => (
+        <primitive key={index} object={lines} />
+      ))}
 
       <points frustumCulled={false}>
         <bufferGeometry ref={geometryRef}>
