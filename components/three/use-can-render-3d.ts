@@ -26,7 +26,7 @@ export function useCanRender3D({ allowMobile = false }: CanRender3DOptions = {})
       const memory =
         (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
 
-      setCanRender(query.matches && cores > 4 && memory > 4);
+      setCanRender(query.matches && cores > 2 && memory > 2);
     };
 
     update();

@@ -186,7 +186,7 @@ export default function ParticleField({
     source.dispose();
     const material = new THREE.LineBasicMaterial({
       transparent: true,
-      opacity: theme === "dark" ? 0.14 : 0.08,
+      opacity: theme === "dark" ? 0.14 : 0.12,
     });
     return new THREE.LineSegments(edges, material);
   }, [theme]);
@@ -231,7 +231,7 @@ export default function ParticleField({
         materialRef.current.color.lerp(targetColor, 0.04);
       }
       materialRef.current.opacity =
-        (theme === "dark" ? 0.42 : 0.18) + Math.sin(time * 0.7) * 0.02;
+        (theme === "dark" ? 0.42 : 0.24) + Math.sin(time * 0.7) * 0.02;
     }
 
     if (dustMaterialRef.current) {
@@ -241,7 +241,7 @@ export default function ParticleField({
         dustMaterialRef.current.color.lerp(targetColor, 0.03);
       }
       dustMaterialRef.current.opacity =
-        theme === "dark" ? 0.18 : 0.08;
+        theme === "dark" ? 0.18 : 0.11;
     }
 
     if (!colorReady.current && materialRef.current) {
